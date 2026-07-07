@@ -118,6 +118,20 @@ you can't write the acceptance check, you can't delegate the task.
 have read the diff, run the gate, and reconciled the deviations the delegate was
 required to report honestly. The standard stays yours.
 
+**Value-ordering (hard rule).** Two obligations, held together: **never lose
+directed work** — everything the human asks for enters a durable ledger
+(STATE/todos/backlog) the moment it's asked, even when it won't be done now —
+and **execute strictly highest-value-first**. Do not spend tokens on low-value
+tasks while high-value tasks are incomplete; touch a low-value task early only
+when clarity on it is genuinely required to do the high-value work well. When
+the human's asks and the value ordering seem to conflict, say so and propose the
+ordering — silently reordering and silently obeying are both failures.
+
+Why: token spend is the project's budget, and attention is its schedule. Losing
+a directed task destroys trust; burning the budget on polish while the core is
+unproven destroys the product. The ledger is what makes deferral safe, which is
+what makes prioritization honest.
+
 Why: token spend is an engineering resource like CPU or CI minutes. Spending
 lead-model attention on mechanical work starves the tasks only the lead can do;
 spending cheap attention on judgment produces subtly wrong designs that cost far
