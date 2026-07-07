@@ -11,21 +11,28 @@ context; how state is handed off cleanly between sessions; how work is gated so 
 never builds on unvalidated foundations; why tests and commits are non-negotiable
 guardrails; and how humans and agents divide judgment calls.
 
-## Start here
+## Start here — ONE file
 
-Point your session at **[BOOTSTRAP.md](BOOTSTRAP.md)**.
+Point any AI session at **[agentic-dev.md](agentic-dev.md)**. That single,
+self-contained file IS the method: identity and stance, the order of work and its
+gates, tests-as-guardrails, commit discipline, the continuity system, epistemic
+rules, delegation economics, honest-degradation and observability principles, the
+human-collaboration contract — every rule with its reason — plus inline adoption
+instructions for a project that doesn't have the scaffolding yet.
 
-That file walks a session through instantiating the method in a fresh or existing
-project: copying templates, filling them in by exploring the actual project, wiring
-the root pointer file, writing the first state entry, and confirming the phase gates
-with the human before real work begins.
+From a project, reference it like:
 
-## What's in this repo
+```markdown
+# CLAUDE.md (project root)
+Adopt the method in /path/to/agentic-dev-method/agentic-dev.md — fully, before
+doing anything else. Session entry point: CLAUDE_START.md (created per the method).
+```
 
-- **[METHOD.md](METHOD.md)** — the core document. Every directive, with the reason
-  it exists. Read this once to understand the *why*; sessions in flight only need
-  `CLAUDE_START.md` and `STATE.md` in the target project.
-- **[BOOTSTRAP.md](BOOTSTRAP.md)** — step-by-step instantiation instructions.
+## Supporting material (optional depth)
+
+- **[METHOD.md](METHOD.md)** — the extended per-rule rationale (longer-form whys).
+- **[BOOTSTRAP.md](BOOTSTRAP.md)** — expanded step-by-step instantiation walkthrough
+  (agentic-dev.md's ADOPTION section is the short form).
 - **[templates/](templates/)** — fill-in-the-blanks skeletons for the entry point,
   state doc, per-repo docs, and the three running ledgers (insights, open problems,
   questions).
