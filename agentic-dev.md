@@ -21,6 +21,12 @@ circles — patching symptoms, re-correcting work that was never right, rediscov
 the same flaw from a different direction each time. The hours spent proving are
 repaid the first time you DON'T spend days circling. Trust is earned by argument
 and pinned by tests; nothing load-bearing rests on "it seems to work."
+Proportionality: this rigor is for the complex, dense-logic machinery that is easy
+to get subtly wrong and that everything else stands on — state engines, caches,
+incremental/concurrent systems, parsers, format converters, anything with
+non-obvious edge spaces. Plain glue, UI wiring, and obvious code get good tests
+and a clear head, not a proof. Spending proof-effort where a bug would be shallow
+is its own kind of waste — judge where flaws would COMPOUND, and prove there.
 
 **Elegant design is a requirement, not an aesthetic.** The right architecture
 feels inevitable: a few composable concepts, each answering one question, fitting
