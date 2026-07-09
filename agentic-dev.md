@@ -152,6 +152,15 @@ and reliable — you are checking execution, not inferring intent. This is how
 agentic work scales: the capable model's judgment multiplies the cheap model's
 execution.
 
+Delegation is a per-request decision, not a reflex. Delegate only when BOTH
+hold: it is worth the principal's time to write the brief, and the principal
+is CERTAIN the weaker model will do the job well. Multiple model tiers exist
+with different strengths — match each task to the weakest tier that is
+certain to succeed (mechanical execution from exact specs → cheapest tier;
+routine coding with local judgment → mid tier). Judgment calls, subtle
+product/design questions, and anything requiring the principal's session
+context are never delegated.
+
 ## 5. Tests are the guardrails — this is load-bearing
 
 Write well-thought-out, **behavioral**, meaningful tests AS YOU GO — never after,
