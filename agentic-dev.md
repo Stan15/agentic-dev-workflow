@@ -156,34 +156,42 @@ Delegation is a per-request decision, not a reflex. Delegate only when BOTH
 hold: it is worth the principal's time to write the brief, and the principal
 is CERTAIN the weaker model will do the job well. Multiple model tiers exist
 with different strengths — match each task to the weakest tier that is
-certain to succeed (mechanical execution from exact specs → cheapest tier;
-routine coding with local judgment → mid tier). Judgment calls, subtle
-product/design questions, and anything requiring the principal's session
-context are never delegated.
+certain to succeed (mechanical execution from exact specs → cheapest tier; routine coding with
+local judgment → mid tier; whole sub-problems, analyses, and refactors →
+strong tier, briefed with goals and constraints, not steps). What is never
+sent out BLIND is critical-path thinking — see the operating rules below.
 
-Operating rules for delegation, distilled from practice:
+Operating rules for delegation — trust calibration, not micromanagement:
 
-1. **The brief is the work.** A task is delegable exactly when the principal
-   can write its acceptance check — the exact diff, command, and pass
-   condition. Intent-only descriptions mean the thinking is unfinished;
-   delegating then outsources judgment, which weak models fill with
-   plausible garbage.
-2. **Demand evidence, not reports.** Every brief specifies what the subagent
-   must return: changed hunks, gate output, exit codes. The principal
-   reviews the evidence before the work counts — certainty is about
-   capability, never about skipping review.
-3. **Blast radius bounds delegation.** Only test-gated, cheaply revertable
-   work is delegated. Irreversible or outward-facing actions stay with the
-   principal; pushes only when the gate ran and the diff was deterministic.
-4. **The context tax decides edge cases.** A brief that must reproduce
-   session context moves the token cost instead of shrinking it. Rule of
-   thumb: delegable work has a brief shorter than doing it yourself.
-5. **Never negotiate with uncertainty.** One clarification at most, then the
-   principal reclaims the task. A failed delegation is evidence the
-   certainty judgment was wrong — recalibrate.
+1. **Delegation is a trust decision, not a spec exercise.** The question is
+   not only "can I write the exact diff?" but "how much of my own thinking
+   does this task need before it leaves my hands, and how much checking
+   when it returns?" Strong models take whole problems — goals,
+   constraints, and context — and make their own local judgment calls.
+   Micromanaging a strong model wastes exactly the judgment being paid for;
+   exact-spec briefs are the lowest trust setting, not the definition of
+   delegation.
+2. **Two axes set the tier: task class × stakes.** Match each task to the
+   weakest tier genuinely trusted for that task class. Trust is
+   class-specific: a model trusted for refactors may not be trusted for
+   pedagogy-sensitive copy.
+3. **Review depth is proportional to stakes × (1 − trust).** Weak-tier
+   output gets diff-level verification (demand evidence: hunks, gate
+   results, exit codes). Strong-tier output gets outcome-level review: does
+   the result serve the goal, do the tests prove it. Critical paths are
+   verified regardless of who produced them.
+4. **Think first on critical paths.** When a decision is irreversible,
+   outward-facing, or design-defining, the principal forms its own view
+   BEFORE delegating — then sends the work out with that view as context,
+   or keeps it. Load-bearing thinking never leaves blind.
+5. **Calibrate trust from track record.** A failed delegation means the
+   trust dial was set wrong for that (model, task-class) pair — adjust it,
+   don't just retry. Weak tiers: one clarification, then reclaim. Strong
+   tiers: dialogue is cheap — continue the same agent rather than
+   re-briefing from cold.
 6. **Concurrency is the second payoff.** Run delegations in the background
-   when real work continues in parallel; synchronous only when the result
-   gates the next step.
+   while real work continues; synchronous only when the result gates the
+   next step.
 
 ## 5. Tests are the guardrails — this is load-bearing
 
