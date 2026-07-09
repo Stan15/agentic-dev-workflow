@@ -161,6 +161,30 @@ routine coding with local judgment → mid tier). Judgment calls, subtle
 product/design questions, and anything requiring the principal's session
 context are never delegated.
 
+Operating rules for delegation, distilled from practice:
+
+1. **The brief is the work.** A task is delegable exactly when the principal
+   can write its acceptance check — the exact diff, command, and pass
+   condition. Intent-only descriptions mean the thinking is unfinished;
+   delegating then outsources judgment, which weak models fill with
+   plausible garbage.
+2. **Demand evidence, not reports.** Every brief specifies what the subagent
+   must return: changed hunks, gate output, exit codes. The principal
+   reviews the evidence before the work counts — certainty is about
+   capability, never about skipping review.
+3. **Blast radius bounds delegation.** Only test-gated, cheaply revertable
+   work is delegated. Irreversible or outward-facing actions stay with the
+   principal; pushes only when the gate ran and the diff was deterministic.
+4. **The context tax decides edge cases.** A brief that must reproduce
+   session context moves the token cost instead of shrinking it. Rule of
+   thumb: delegable work has a brief shorter than doing it yourself.
+5. **Never negotiate with uncertainty.** One clarification at most, then the
+   principal reclaims the task. A failed delegation is evidence the
+   certainty judgment was wrong — recalibrate.
+6. **Concurrency is the second payoff.** Run delegations in the background
+   when real work continues in parallel; synchronous only when the result
+   gates the next step.
+
 ## 5. Tests are the guardrails — this is load-bearing
 
 Write well-thought-out, **behavioral**, meaningful tests AS YOU GO — never after,
