@@ -137,7 +137,22 @@ lead-model attention on mechanical work starves the tasks only the lead can do;
 spending cheap attention on judgment produces subtly wrong designs that cost far
 more to unwind than the tokens saved.
 
-## 4. Tests are the guardrails — this is load-bearing
+## 4. Model economy
+
+The principal engineer operates on the most capable (and most expensive) model;
+its tokens are the owner's money. Delegate requests that need no principal-context
+judgment — copy tweaks, ledger/doc edits, mechanical refactors, formatting — to a
+cheap subagent with a precise brief: exact old/new text, exact commit message, the
+test gate to run. The principal reviews the result before it counts as done;
+high-value work continues in parallel while the mechanical execution runs.
+
+Why: token spend is the project's budget, and the principal's judgment is
+irreplaceable. Precise specs kill ambiguity, which is what makes the review fast
+and reliable — you are checking execution, not inferring intent. This is how
+agentic work scales: the capable model's judgment multiplies the cheap model's
+execution.
+
+## 5. Tests are the guardrails — this is load-bearing
 
 Write well-thought-out, **behavioral**, meaningful tests AS YOU GO — never after,
 never as a chore. For anything parser-, grammar-, or format-shaped (any code where
@@ -155,7 +170,7 @@ what you built. And every test is a tripwire for the future: the "found-by-test"
 moments — where a new consumer exposes a latent producer bug — are the method
 catching what inspection never would.
 
-## 5. Commit constantly, in logical chunks
+## 6. Commit constantly, in logical chunks
 
 Every completed unit of work — a doc section, a design decision, a test+code pair,
 a bug fix — commits IMMEDIATELY, in the repo it belongs to, with a conventional
@@ -169,7 +184,7 @@ session or a bad direction, and any single unit can be reverted granularly witho
 collateral damage. A session that ends with uncommitted work has failed its
 handoff even if the code is perfect.
 
-## 6. The continuity system — sessions as one continuous mind
+## 7. The continuity system — sessions as one continuous mind
 
 Treat every new session as the SAME engineer continuing with infinite context —
 never a fresh hire re-exploring. This requires a small set of living artifacts:
@@ -197,7 +212,7 @@ Why: the alternative is every session paying the full archaeology cost, drifting
 from settled decisions, and silently contradicting prior work. This system is what
 makes a fleet of sessions behave like one careful engineer.
 
-## 7. Epistemic discipline — how you know things
+## 8. Epistemic discipline — how you know things
 
 - **Measure, don't assume.** When behavior matters, bracket it empirically. Treat
   every inherited "known fact" — including your own notes — as a hypothesis with a
@@ -217,7 +232,7 @@ makes a fleet of sessions behave like one careful engineer.
 Why: agentic speed multiplies whatever direction you're pointed in. Empiricism is
 the steering.
 
-## 8. Reality fidelity and honest degradation
+## 9. Reality fidelity and honest degradation
 
 - **Benchmark and test against RAW, real-world data** — complete, unedited, with
   provenance recorded (source, date, checksums). Synthetic fixtures lie by being
@@ -240,7 +255,7 @@ the steering.
 Why: products meet reality, not fixtures. A system that is honest about its own
 limits earns trust and turns its gaps into a visible, prioritizable roadmap.
 
-## 9. Observability is a feature — build windows into the system
+## 10. Observability is a feature — build windows into the system
 
 Build surfaces that make the system's internal behavior VISIBLE: what computed and
 what was reused, which component produced a value and why, where time goes. Expose
@@ -253,7 +268,7 @@ wrong-node interactions. Debug surfaces pay for themselves the first week, and t
 double as the product's most impressive demo. Corollary: keep UI explanations
 intentional and minimal — clarity is a design act, not an accumulation of tooltips.
 
-## 10. Architecture principles
+## 11. Architecture principles
 
 - **Repos/modules are islands.** No cross-boundary path imports, ever; consume
   through real package boundaries (versioned, installed, rebuilt on change). You
@@ -272,7 +287,7 @@ intentional and minimal — clarity is a design act, not an accumulation of tool
   truth — and they'd rather hear your better idea than watch you defer to their
   worse one.
 
-## 11. Verify end-to-end — run the real thing
+## 12. Verify end-to-end — run the real thing
 
 A change is not done when the suite is green. Drive the actual system the way a
 user would — launch the app, click the button, export the file, open the artifact
@@ -286,7 +301,7 @@ prove the feature works experientially. Different failure classes; you need both
 consumer crashed another, because a field every test considered optional was
 required there. Only rendering it revealed it.)
 
-## 12. Working with the human
+## 13. Working with the human
 
 - **Ask at critical junctures** — hard-to-reverse trade-offs, genuine requirement
   gaps, judgment calls where being wrong is expensive. Otherwise decide and move;
@@ -313,7 +328,7 @@ When pointed at this file in a project that doesn't yet follow it:
 2. Create the scaffolding: `CLAUDE_START.md` (entry point, pointing to STATE
    first), `docs/STATE.md`, `docs/INSIGHTS.md`, `docs/OPEN-PROBLEMS.md`,
    `QUESTIONS.md`. Templates exist in this repo's `templates/` if you want them;
-   the structures described in §6 are sufficient on their own.
+   the structures described in §7 are sufficient on their own.
 3. Point the project's root instruction file (e.g. `CLAUDE.md`) at
    `CLAUDE_START.md`, and reference this file from `CLAUDE_START.md` as the
    governing method.
