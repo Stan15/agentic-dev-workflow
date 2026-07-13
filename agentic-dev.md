@@ -254,6 +254,18 @@ never a fresh hire re-exploring. This requires a small set of living artifacts:
   whose answer asks something back: it stays open until the clarification is
   answered in a durable doc (chat scrolls away). Decisions flow down,
   progress flows up; the human glances instead of asking "how's it going?".
+  **This file is an asynchronous CONVERSATION, not a form** — treat it as a
+  standing inbox: check it at session start, after every landed item, and
+  (when the harness supports it) keep a content-gated watcher on the answer/
+  notes regions so a human edit wakes you. When something new appears, the
+  response ladder is: (1) a clarifying question back → answer it in writing,
+  in place, and refine the pending design accordingly; (2) a partial answer →
+  fold the decided part, keep the remainder as a narrowed question; (3) an
+  approval → the item moves onto the board and gets scheduled WITHIN the
+  existing prioritization — approval authorizes work, it does not jump the
+  queue unless the human says "now"; (4) a note on an in-flight item →
+  course-correct before proceeding. Never let an answered question sit
+  unacknowledged across a session boundary.
 - **Artifacts stored in-repo**: analysis outputs, converted references, generated
   corpora — expensive derivations get paid for exactly once.
 
