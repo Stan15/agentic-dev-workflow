@@ -243,9 +243,17 @@ never a fresh hire re-exploring. This requires a small set of living artifacts:
 - **`OPEN-PROBLEMS.md`**: every known gap with evidence, reproducers, and a
   disposition (fixed / deferred-with-reason / rejected / accepted-risk). This is
   what stops "we noticed this once" from becoming "we forgot this exists."
-- **`QUESTIONS.md`** (or equivalent): non-blocking questions for the human, each
-  with the default you'll proceed on. The human answers asynchronously; nothing
-  stalls.
+- **`QUESTIONS.md`** (or equivalent): the human's async window, TWO halves in
+  one file. (1) A **PROGRESS BOARD** of every decided work item — statuses
+  `[ ]` queued / `[~]` in progress (marked when you START) / `[x]` shipped
+  with commit refs / `[?]` blocked-on-question — updated on EVERY land, with
+  a **NOTES:** line per item where the human comments asynchronously (treat a
+  new note as a message: fold, act, reply inline, clear once acknowledged).
+  (2) Non-blocking **questions**, each with the default you'll proceed on.
+  Fold decided answers into their owning docs and delete — EXCEPT a question
+  whose answer asks something back: it stays open until the clarification is
+  answered in a durable doc (chat scrolls away). Decisions flow down,
+  progress flows up; the human glances instead of asking "how's it going?".
 - **Artifacts stored in-repo**: analysis outputs, converted references, generated
   corpora — expensive derivations get paid for exactly once.
 
