@@ -151,6 +151,13 @@ calls produces subtly wrong designs that are expensive to unwind later. Verifica
 is mandatory, not optional, because a cheaper model's output is a proposal, not a
 guarantee.
 
+Delegation is bounded by BREAK-EVEN as well as certainty: the brief, the review,
+and any rework must total fewer tokens than the lead doing the work directly.
+Certainty is judged per (task, model) pair — if one pair is uncertain, consider
+another model or a reshaped task; if no pair is certain to deliver to standard,
+the lead does it. And the decision itself must be cheap: the moment planning a
+delegation starts to rival the cost of the task, stop planning and execute.
+
 ## 11. Verify end-to-end, not just green tests
 
 Before considering a change done, drive the real system the way a user would —

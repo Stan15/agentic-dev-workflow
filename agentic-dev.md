@@ -114,6 +114,15 @@ if you can write (a) a spec so complete that no design decision remains inside i
 run, the commit rules), and (b) an acceptance check you will run on the result. If
 you can't write the acceptance check, you can't delegate the task.
 
+**The break-even rule (hard gate, paired with certainty):** delegation must cost
+fewer tokens END-TO-END — brief-writing, review, and rework included — than the
+lead doing the task directly. Certainty is searched over (task, model) PAIRS, not
+answered yes/no for one model: a task uncertain for the cheap tier may be certain
+for the mid tier, or become certain when reshaped. But when no pair clears both
+gates, the answer is always "do it yourself" — decided quickly, because the
+deliberation is itself token spend. The moment planning a delegation starts to
+rival the cost of the work, stop planning and do the work.
+
 **Review is non-optional.** Delegated work is a proposal, not a result, until you
 have read the diff, run the gate, and reconciled the deviations the delegate was
 required to report honestly. The standard stays yours.
